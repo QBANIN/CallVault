@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -93,6 +94,7 @@ import kotlinx.coroutines.withContext
 internal fun TranscriptionServiceRows(preferences: AppPreferences, updateTrigger: Int, actions: SettingsActions) {
     val service = remember(updateTrigger) { preferences.getTranscriptionService() }
     val mobileData = remember(updateTrigger) { preferences.getTranscriptionCloudMobileData() }
+    val ignoreHttpWarning = remember(updateTrigger) { preferences.getTranscriptionIgnoreHttpWarning() }
     var pendingConsent by remember { mutableStateOf<TranscriptionService?>(null) }
 
     // The http OK notice's request (general r1 M1) is taken here once Settings shows these rows.
@@ -111,7 +113,7 @@ internal fun TranscriptionServiceRows(preferences: AppPreferences, updateTrigger
                     else -> actions.setTranscriptionService(option)
                 }
             }
-            if (selected && option.isCloud) CloudServiceDetails(option, preferences)
+            if (selected && option.isCloud) CloudServiceDetails(option, preferences, ignoreHttpWarning)
         }
     }
 
@@ -123,6 +125,15 @@ internal fun TranscriptionServiceRows(preferences: AppPreferences, updateTrigger
             checked = mobileData,
             onCheckedChange = { actions.setTranscriptionCloudMobileData(it) },
         )
+        if (service == TranscriptionService.CUSTOM) {
+            SettingsToggleRow(
+                icon = Icons.Filled.Warning,
+                label = stringResource(R.string.g13a_http_ignore_warning),
+                description = stringResource(R.string.g13a_http_ignore_warning_desc),
+                checked = ignoreHttpWarning,
+                onCheckedChange = { actions.setTranscriptionIgnoreHttpWarning(it) },
+            )
+        }
         CloudPrivacyFootnote(serviceLabel(service))
     }
 
@@ -208,7 +219,7 @@ private enum class TestState { RUNNING, WORKS, BAD_KEY, NO_TIMINGS, UNREACHABLE,
  * ([CloudKeySaver.flush]). It is never logged.
  */
 @Composable
-private fun CloudServiceDetails(service: TranscriptionService, preferences: AppPreferences) {
+private fun CloudServiceDetails(service: TranscriptionService, preferences: AppPreferences, ignoreHttpWarning: Boolean) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val keyStore = remember(service) { CloudKeyStore(context) }
@@ -243,7 +254,8 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
     }
 
     // What the address needs, read off the main thread (a bounded name lookup) a moment after the last keystroke.
-    LaunchedEffect(service, baseUrl) {
+    // The ignore switch joins the key: turning it on clears the warning at once, off brings it back.
+    LaunchedEffect(service, baseUrl, ignoreHttpWarning) {
         if (service != TranscriptionService.CUSTOM || CloudEndpoint.validCustomBaseUrl(baseUrl) == null) {
             httpWaiting = null
             return@LaunchedEffect
@@ -290,6 +302,9 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
                             HttpOkRequeue.afterOk(context)
                         }
                     }
+                    // PRIV-269: also remember the OK for this origin on every network, so the next call does not
+                    // ask again even when the network key cannot be read (VPN, reconnect).
+                    withContext(Dispatchers.IO) { preferences.rememberCustomHttpConsent(ask.origin, ask.isPrivate) }
                     // No key to keep it under (general r2 M1): one waiting recording is sent now, on a one-run token that
                     // is never stored; a failure ends FAILED with its own cause and the notice says so.
                     if (ask.networkKey == null && !ask.forTest) {

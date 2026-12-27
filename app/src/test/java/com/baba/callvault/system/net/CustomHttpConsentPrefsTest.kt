@@ -64,6 +64,33 @@ class CustomHttpConsentPrefsTest {
     }
 
     @Test
+    fun `the ignore switch is off by default and round-trips`() {
+        assertFalse(prefs.getTranscriptionIgnoreHttpWarning())
+
+        prefs.setTranscriptionIgnoreHttpWarning(true)
+        assertTrue(prefs.getTranscriptionIgnoreHttpWarning())
+
+        prefs.setTranscriptionIgnoreHttpWarning(false)
+        assertFalse(prefs.getTranscriptionIgnoreHttpWarning())
+    }
+
+    @Test
+    fun `the remembered OK round-trips, survives a path change, and is void for another origin`() {
+        prefs.setTranscriptionCustomBaseUrl("http://192.168.1.5:8000/v1")
+        prefs.rememberCustomHttpConsent("192.168.1.5:8000", wasPrivate = true)
+        assertEquals("192.168.1.5:8000" to true, prefs.getCustomHttpRememberedConsent())
+
+        prefs.setTranscriptionCustomBaseUrl("http://192.168.1.5:8000/v2")
+        assertEquals("192.168.1.5:8000" to true, prefs.getCustomHttpRememberedConsent())
+
+        prefs.rememberCustomHttpConsent("192.168.1.5:8000", wasPrivate = false)
+        assertEquals("192.168.1.5:8000" to false, prefs.getCustomHttpRememberedConsent())
+
+        prefs.setTranscriptionCustomBaseUrl("http://192.168.1.5:9000/v2")
+        assertNull(prefs.getCustomHttpRememberedConsent())
+    }
+
+    @Test
     fun `the OK is never exported`() {
         prefs.grantCustomHttpConsent("192.168.1.5", "wifi:home", wasPrivate = true)
 
