@@ -27,6 +27,6 @@
     <string name="g13a_http_ok_many_text">Ці дзвінки надсилаються на ваш сервер лише з вашої згоди, бо його адреса використовує http без шифрування. Торкніться, щоб дати її в розділі %1$s.</string>
     <string name="g13a_http_ok_row">Очікується ваша згода на надсилання без шифрування: %1$s</string>
     <!-- 🧪 machine translation 2026-12-27 (PRIV-269), needs a native-speaker check -->
-    <string name="g13a_http_ignore_warning">Ігнорувати попередження про незашифроване з'єднання</string>
+    <string name="g13a_http_ignore_warning">Ігнорувати попередження про незашифроване з\'єднання</string>
     <string name="g13a_http_ignore_warning_desc">Надсилати на ваш http-сервер без попереднього запитання. Після вимкнення запитання повернеться.</string>
 </resources>
