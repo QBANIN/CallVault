@@ -9,6 +9,11 @@
     <string name="g13a_http_consent_body_private">Anrufe und Ihr Schlüssel gehen über unverschlüsseltes http an %1$s in diesem Netzwerk. Jeder in diesem Netzwerk kann mitlesen, was gesendet wird. In einem anderen Netzwerk kann dieselbe Adresse ein anderes Gerät sein, deshalb fragt CallVault dort erneut.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_once">CallVault kann dieses Netzwerk nicht von anderen unterscheiden und kann sich deshalb dein OK nicht merken. Es gilt nur für dieses eine Senden, und CallVault fragt beim nächsten Mal erneut.</string>
+    <string name="g13a_http_remember_label">Diese Entscheidung merken</string>
+    <string name="g13a_http_remember_desc">CallVault fragt in diesem Netzwerk für %1$s nicht noch einmal nach. In anderen Netzwerken fragt es weiterhin.</string>
+    <string name="g13a_http_ignore_label">Unverschlüsselte Verbindung ignorieren</string>
+    <string name="g13a_http_ignore_ask_desc">CallVault fragt vor jedem Senden an %1$s über http nach.</string>
+    <string name="g13a_http_ignore_remembered_desc">Für dieses Netzwerk gemerkt: %1$s. CallVault fragt hier nicht noch einmal nach, in anderen Netzwerken aber schon.</string>
     <string name="g13a_http_notice_refused">An diese Adresse kann nicht per http gesendet werden. Verwende eine https-Adresse oder eine Adresse in deinem eigenen Netzwerk.</string>
     <string name="g13a_http_notice_unresolved">Der Servername konnte nicht aufgelöst werden, daher wurde nichts gesendet. Prüfe die Adresse und das Netzwerk.</string>
     <string name="g13a_http_consent_send_anyway">Trotzdem senden</string>

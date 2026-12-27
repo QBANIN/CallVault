@@ -9,6 +9,11 @@
     <string name="g13a_http_consent_body_private">Cuộc gọi và khóa của bạn được gửi tới %1$s trên mạng này qua http không mã hóa. Bất kỳ ai trên mạng này đều có thể đọc nội dung được gửi. Trên mạng khác, cùng địa chỉ có thể là thiết bị khác, nên CallVault sẽ hỏi lại ở đó.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_once">CallVault không phân biệt được mạng này với các mạng khác nên không thể nhớ sự đồng ý của bạn. Sự đồng ý chỉ áp dụng cho lần gửi này, và lần sau CallVault sẽ hỏi lại.</string>
+    <string name="g13a_http_remember_label">Ghi nhớ quyết định này</string>
+    <string name="g13a_http_remember_desc">CallVault sẽ không hỏi lại trên mạng này cho %1$s. Nó vẫn sẽ hỏi trên các mạng khác.</string>
+    <string name="g13a_http_ignore_label">Bỏ qua kết nối không mã hóa</string>
+    <string name="g13a_http_ignore_ask_desc">CallVault hỏi trước mỗi lần gửi tới %1$s qua http.</string>
+    <string name="g13a_http_ignore_remembered_desc">Đã ghi nhớ cho mạng này: %1$s. CallVault sẽ không hỏi lại ở đây, nhưng sẽ hỏi trên các mạng khác.</string>
     <string name="g13a_http_notice_refused">Không thể gửi tới địa chỉ này qua http. Hãy dùng địa chỉ https hoặc địa chỉ trong mạng của bạn.</string>
     <string name="g13a_http_notice_unresolved">Không phân giải được tên máy chủ nên chưa gửi gì. Hãy kiểm tra địa chỉ và mạng.</string>
     <string name="g13a_http_consent_send_anyway">Vẫn gửi</string>

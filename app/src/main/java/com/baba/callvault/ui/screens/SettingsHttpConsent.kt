@@ -51,6 +51,9 @@ data class HttpConsentAsk(val host: String, val isPrivate: Boolean, val networkK
     companion object {
         fun of(ask: CleartextConsent.Status.Ask, forTest: Boolean) = HttpConsentAsk(ask.host, ask.isPrivate, ask.networkKey, forTest, ask.origin)
     }
+
+    /** Whether "Send anyway" keeps the OK: only a checked Remember on a network that can be told apart. */
+    fun kept(remembered: Boolean): Boolean = remembered && networkKey != null
 }
 
 /**
@@ -162,7 +165,7 @@ internal fun HttpConsentDialog(ask: HttpConsentAsk, onSend: (remember: Boolean) 
         },
         confirmButton = {
             TextButton(
-                onClick = { onSend(remember && canRemember) },
+                onClick = { onSend(ask.kept(remember)) },
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
             ) { Text(stringResource(R.string.g13a_http_consent_send_anyway)) }
         },

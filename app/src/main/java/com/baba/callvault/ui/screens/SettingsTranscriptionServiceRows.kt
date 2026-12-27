@@ -291,7 +291,7 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
                 scope.launch {
                     // Remembered: the OK is kept for this host on this network, and a kept OK also queues again the
                     // recordings that waited for it (general r1 M1), once each. Unchecked, nothing is stored.
-                    val kept = remembered && ask.networkKey != null
+                    val kept = ask.kept(remembered)
                     if (kept) {
                         withContext(Dispatchers.IO) {
                             preferences.grantCustomHttpConsent(ask.origin, ask.networkKey!!, ask.isPrivate)
@@ -360,10 +360,11 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
                     SettingsToggleRow(
                         icon = Icons.Filled.Warning,
                         label = stringResource(R.string.g13a_http_ignore_label),
-                        description = stringResource(
-                            if (status.networkKey != null) R.string.g13a_http_ignore_ask_desc else R.string.g13a_http_consent_once,
-                            host,
-                        ),
+                        description = if (status.networkKey != null) {
+                            stringResource(R.string.g13a_http_ignore_ask_desc, host)
+                        } else {
+                            stringResource(R.string.g13a_http_consent_once)
+                        },
                         checked = false,
                         enabled = status.networkKey != null,
                         descriptionBelow = true,
@@ -392,8 +393,10 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
                         onCheckedChange = { on ->
                             if (on) return@SettingsToggleRow
                             // One reset forgets the OK on every network for this origin; the warning comes back.
-                            preferences.clearCustomHttpConsent()
-                            httpConsentBump++
+                            scope.launch {
+                                withContext(Dispatchers.IO) { preferences.clearCustomHttpConsent() }
+                                httpConsentBump++
+                            }
                         },
                     )
                 }

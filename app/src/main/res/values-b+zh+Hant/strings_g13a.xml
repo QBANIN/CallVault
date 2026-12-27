@@ -9,6 +9,11 @@
     <string name="g13a_http_consent_body_private">通話和您的金鑰會透過未加密的 http 傳送到此網路上的 %1$s。此網路上的任何人都能讀取傳送的內容。在其他網路上，同一位址可能是另一台裝置，因此 CallVault 會在那裡再次詢問。</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_once">CallVault 無法將這個網路與其他網路區分開來，因此無法記住你的同意。這次同意只適用於這一次傳送，下次 CallVault 會再次詢問。</string>
+    <string name="g13a_http_remember_label">記住此決定</string>
+    <string name="g13a_http_remember_desc">CallVault 在此網路上不會再詢問 %1$s。切換到其他網路時仍會詢問。</string>
+    <string name="g13a_http_ignore_label">忽略未加密連線</string>
+    <string name="g13a_http_ignore_ask_desc">透過 http 傳送到 %1$s 前，CallVault 會先詢問。</string>
+    <string name="g13a_http_ignore_remembered_desc">已在此網路上記住：%1$s。此處不會再詢問，但其他網路仍會詢問。</string>
     <string name="g13a_http_notice_refused">無法透過 http 傳送到這個位址。請使用 https 位址，或你自己網路上的位址。</string>
     <string name="g13a_http_notice_unresolved">伺服器名稱無法解析，因此沒有傳送任何內容。請檢查位址和網路。</string>
     <string name="g13a_http_consent_send_anyway">仍要傳送</string>
