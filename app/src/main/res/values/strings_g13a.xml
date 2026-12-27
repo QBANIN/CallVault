@@ -7,6 +7,11 @@
     <string name="g13a_http_consent_once">CallVault cannot tell this network apart from others, so it cannot remember your OK. It applies to this one send only, and CallVault asks again next time.</string>
     <string name="g13a_http_notice_refused">This address cannot be sent to over http. Use an https address, or an address on your own network.</string>
     <string name="g13a_http_notice_unresolved">The server name did not resolve, so nothing was sent. Check the address and the network.</string>
+    <string name="g13a_http_remember_label">Remember this decision</string>
+    <string name="g13a_http_remember_desc">CallVault will not ask again on this network for %1$s. It will still ask on other networks.</string>
+    <string name="g13a_http_ignore_label">Ignore unencrypted connection</string>
+    <string name="g13a_http_ignore_ask_desc">CallVault asks before each send to %1$s over http.</string>
+    <string name="g13a_http_ignore_remembered_desc">Remembered for this network: %1$s. CallVault will not ask again here, but will on other networks.</string>
     <string name="g13a_http_consent_send_anyway">Send anyway</string>
     <string name="g13a_http_consent_cause">Waiting for your OK to send to %1$s without encryption</string>
     <string name="g13a_redirect_other_address">The transcription server redirected the call to another address, so CallVault did not send it.</string>

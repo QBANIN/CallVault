@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.SignalCellularAlt
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -225,6 +226,10 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
     // question (the dialog), pinned to the host and network it was asked for.
     var httpWaiting by rememberSaveable(service) { mutableStateOf<HttpConsentAsk?>(null) }
     var httpAsk by rememberSaveable(service) { mutableStateOf<HttpConsentAsk?>(null) }
+    // The address's consent state for the "Ignore unencrypted connection" row below, and a bump so flipping that
+    // row re-reads it at once (remember(service) alone would keep the pre-flip state).
+    var httpStatus by remember(service) { mutableStateOf<CleartextConsent.Status?>(null) }
+    var httpConsentBump by remember(service) { mutableStateOf(0) }
 
     // The "waiting for your OK" notice was tapped (general r1 M3): ask at once, or, when this network already has the OK,
     // queue the waiting recordings again at once. Read off the main thread (a bounded name lookup).
@@ -243,13 +248,15 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
     }
 
     // What the address needs, read off the main thread (a bounded name lookup) a moment after the last keystroke.
-    LaunchedEffect(service, baseUrl) {
+    LaunchedEffect(service, baseUrl, httpConsentBump) {
         if (service != TranscriptionService.CUSTOM || CloudEndpoint.validCustomBaseUrl(baseUrl) == null) {
+            httpStatus = null
             httpWaiting = null
             return@LaunchedEffect
         }
         delay(HTTP_STATUS_DEBOUNCE_MS)
         val status = withContext(Dispatchers.IO) { CustomServerNet.status(context, baseUrl) }
+        httpStatus = status
         httpWaiting = (status as? CleartextConsent.Status.Ask)?.let { HttpConsentAsk.of(it, forTest = false) }
     }
 
@@ -279,26 +286,28 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
     httpAsk?.let { ask ->
         HttpConsentDialog(
             ask = ask,
-            onSend = {
+            onSend = { remembered ->
                 httpAsk = null
                 scope.launch {
-                    // The OK is kept only for a network that can be told apart; otherwise it covers this one Test.
-                    // A kept OK also queues again the recordings that waited for it (general r1 M1), once each.
-                    ask.networkKey?.let { key ->
+                    // Remembered: the OK is kept for this host on this network, and a kept OK also queues again the
+                    // recordings that waited for it (general r1 M1), once each. Unchecked, nothing is stored.
+                    val kept = remembered && ask.networkKey != null
+                    if (kept) {
                         withContext(Dispatchers.IO) {
-                            preferences.grantCustomHttpConsent(ask.origin, key, ask.isPrivate)
+                            preferences.grantCustomHttpConsent(ask.origin, ask.networkKey!!, ask.isPrivate)
                             HttpOkRequeue.afterOk(context)
                         }
                     }
-                    // No key to keep it under (general r2 M1): one waiting recording is sent now, on a one-run token that
-                    // is never stored; a failure ends FAILED with its own cause and the notice says so.
-                    if (ask.networkKey == null && !ask.forTest) {
+                    // Unkept (unchecked, or no key to keep it under): one waiting recording is sent now, on a one-run
+                    // token that is never stored; a failure ends FAILED with its own cause and the notice says so.
+                    if (!kept && !ask.forTest) {
                         withContext(Dispatchers.IO) { HttpOkRequeue.oneNow(context, ask.origin, ask.isPrivate) }
                     }
                     httpWaiting = null
                     val endpoint = CloudEndpoint.resolve(service, baseUrl, model)
                     if (ask.forTest && endpoint != null && CloudConsent.originIs(endpoint, ask.origin)) {
-                        startTest(endpoint, key.orEmpty(), askFirst = false, pinnedOrigin = ask.origin.takeIf { ask.networkKey == null })
+                        // Unkept: the Test runs on a pinned origin (as for a null key); remembered, the grant covers it.
+                        startTest(endpoint, key.orEmpty(), askFirst = false, pinnedOrigin = ask.origin.takeIf { !kept })
                     }
                 }
             },
@@ -343,6 +352,53 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
                 modifier = Modifier.fillMaxWidth(),
             )
             httpWaiting?.let { HttpConsentWarning(it, onOpen = { httpAsk = it }) }
+            // Feature 1 (proactive): the remembered decision, visible and reversible. Only an http non-loopback
+            // address that asks or is already allowed shows it; https/loopback/invalid/refused/unresolved hide it.
+            when (val status = httpStatus) {
+                is CleartextConsent.Status.Ask -> {
+                    val host = CleartextConsent.hostOf(baseUrl).orEmpty()
+                    SettingsToggleRow(
+                        icon = Icons.Filled.Warning,
+                        label = stringResource(R.string.g13a_http_ignore_label),
+                        description = stringResource(
+                            if (status.networkKey != null) R.string.g13a_http_ignore_ask_desc else R.string.g13a_http_consent_once,
+                            host,
+                        ),
+                        checked = false,
+                        enabled = status.networkKey != null,
+                        descriptionBelow = true,
+                        keepDescriptionInline = true,
+                        onCheckedChange = { on ->
+                            if (!on) return@SettingsToggleRow
+                            scope.launch {
+                                withContext(Dispatchers.IO) {
+                                    preferences.grantCustomHttpConsent(status.origin, status.networkKey!!, status.isPrivate)
+                                    HttpOkRequeue.afterOk(context)
+                                }
+                                httpConsentBump++
+                            }
+                        },
+                    )
+                }
+                CleartextConsent.Status.Allowed -> {
+                    val host = CleartextConsent.hostOf(baseUrl).orEmpty()
+                    SettingsToggleRow(
+                        icon = Icons.Filled.Warning,
+                        label = stringResource(R.string.g13a_http_ignore_label),
+                        description = stringResource(R.string.g13a_http_ignore_remembered_desc, host),
+                        checked = true,
+                        descriptionBelow = true,
+                        keepDescriptionInline = true,
+                        onCheckedChange = { on ->
+                            if (on) return@SettingsToggleRow
+                            // One reset forgets the OK on every network for this origin; the warning comes back.
+                            preferences.clearCustomHttpConsent()
+                            httpConsentBump++
+                        },
+                    )
+                }
+                else -> Unit
+            }
             OutlinedTextField(
                 value = model,
                 onValueChange = {
