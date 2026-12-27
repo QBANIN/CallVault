@@ -8,7 +8,7 @@
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_body_private">Cuộc gọi và khóa của bạn được gửi tới %1$s trên mạng này qua http không mã hóa. Bất kỳ ai trên mạng này đều có thể đọc nội dung được gửi. Trên mạng khác, cùng địa chỉ có thể là thiết bị khác, nên CallVault sẽ hỏi lại ở đó.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
-    <string name="g13a_http_consent_once">CallVault không phân biệt được mạng này với các mạng khác nên không thể nhớ sự đồng ý của bạn. Sự đồng ý chỉ áp dụng cho lần gửi này, và lần sau CallVault sẽ hỏi lại.</string>
+    <string name="g13a_http_consent_once">CallVault không phân biệt được mạng này với các mạng khác nên chỉ nhớ sự đồng ý của bạn cho địa chỉ này. Nó áp dụng cho mọi mạng và CallVault chỉ hỏi lại khi địa chỉ thay đổi.</string>
     <string name="g13a_http_notice_refused">Không thể gửi tới địa chỉ này qua http. Hãy dùng địa chỉ https hoặc địa chỉ trong mạng của bạn.</string>
     <string name="g13a_http_notice_unresolved">Không phân giải được tên máy chủ nên chưa gửi gì. Hãy kiểm tra địa chỉ và mạng.</string>
     <string name="g13a_http_consent_send_anyway">Vẫn gửi</string>
@@ -26,4 +26,7 @@
     <string name="g13a_http_ok_text">%1$s: chỉ được gửi tới máy chủ của bạn khi bạn đồng ý, vì địa chỉ của nó dùng http không mã hóa. Nhấn để đồng ý trong %2$s.</string>
     <string name="g13a_http_ok_many_text">Các cuộc gọi này chỉ được gửi tới máy chủ của bạn khi bạn đồng ý, vì địa chỉ của nó dùng http không mã hóa. Nhấn để đồng ý trong %1$s.</string>
     <string name="g13a_http_ok_row">Đang chờ bạn đồng ý gửi mà không mã hóa: %1$s</string>
+    <!-- 🧪 machine translation 2026-12-27 (PRIV-269), needs a native-speaker check -->
+    <string name="g13a_http_ignore_warning">Bỏ qua cảnh báo kết nối không mã hóa</string>
+    <string name="g13a_http_ignore_warning_desc">Gửi tới máy chủ http của bạn mà không hỏi trước. Tắt nó sẽ đưa câu hỏi trở lại.</string>
 </resources>

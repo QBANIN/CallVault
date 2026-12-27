@@ -8,7 +8,7 @@
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_body_private">Звонки и ваш ключ отправляются на %1$s в этой сети по незашифрованному http. Любой в этой сети может прочитать то, что отправляется. В другой сети тот же адрес может быть другим устройством, поэтому CallVault спросит там снова.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
-    <string name="g13a_http_consent_once">CallVault не может отличить эту сеть от других, поэтому не может запомнить ваше согласие. Оно действует только для этой одной отправки, и в следующий раз CallVault спросит снова.</string>
+    <string name="g13a_http_consent_once">CallVault не отличает эту сеть от других, поэтому запоминает согласие только для этого адреса. Оно действует в каждой сети, и CallVault спрашивает снова только при смене адреса.</string>
     <string name="g13a_http_notice_refused">На этот адрес нельзя отправлять по http. Используйте адрес https или адрес в вашей собственной сети.</string>
     <string name="g13a_http_notice_unresolved">Имя сервера не удалось определить, поэтому ничего не отправлено. Проверьте адрес и сеть.</string>
     <string name="g13a_http_consent_send_anyway">Всё равно отправить</string>
@@ -26,4 +26,7 @@
     <string name="g13a_http_ok_text">%1$s: отправляется на ваш сервер только с вашего согласия, потому что его адрес использует http без шифрования. Нажмите, чтобы дать его в разделе %2$s.</string>
     <string name="g13a_http_ok_many_text">Эти звонки отправляются на ваш сервер только с вашего согласия, потому что его адрес использует http без шифрования. Нажмите, чтобы дать его в разделе %1$s.</string>
     <string name="g13a_http_ok_row">Ожидается ваше согласие на отправку без шифрования: %1$s</string>
+    <!-- 🧪 machine translation 2026-12-27 (PRIV-269), needs a native-speaker check -->
+    <string name="g13a_http_ignore_warning">Игнорировать предупреждение о незашифрованном соединении</string>
+    <string name="g13a_http_ignore_warning_desc">Отправлять на ваш http-сервер без предварительного вопроса. При выключении вопрос вернётся.</string>
 </resources>

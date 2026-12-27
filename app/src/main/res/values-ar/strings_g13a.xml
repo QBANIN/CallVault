@@ -8,7 +8,7 @@
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_body_private">تذهب المكالمات ومفتاحك إلى %1$s على هذه الشبكة عبر http غير مشفّر. يمكن لأي شخص على هذه الشبكة قراءة ما يُرسل. على شبكة أخرى قد يكون العنوان نفسه جهازًا آخر، لذلك يسأل CallVault مرة أخرى هناك.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
-    <string name="g13a_http_consent_once">لا يستطيع CallVault تمييز هذه الشبكة عن غيرها، لذلك لا يمكنه تذكّر موافقتك. تسري الموافقة على هذا الإرسال الواحد فقط، وسيسألك CallVault مجددًا في المرة القادمة.</string>
+    <string name="g13a_http_consent_once">لا يستطيع CallVault تمييز هذه الشبكة عن غيرها، لذلك يخزّن موافقتك لهذا العنوان فقط. تسري في كل الشبكات، ويسألك CallVault مجددًا فقط إذا تغيّر العنوان.</string>
     <string name="g13a_http_notice_refused">لا يمكن الإرسال إلى هذا العنوان عبر http. استخدم عنوان https أو عنوانًا على شبكتك الخاصة.</string>
     <string name="g13a_http_notice_unresolved">تعذّر تحديد اسم الخادم، لذلك لم يُرسل شيء. تحقق من العنوان ومن الشبكة.</string>
     <string name="g13a_http_consent_send_anyway">أرسل على أي حال</string>
@@ -26,4 +26,7 @@
     <string name="g13a_http_ok_text">%1$s: يُرسَل إلى خادمك فقط بموافقتك، لأن عنوانه يستخدم http غير المشفّر. انقر لتمنحها في %2$s.</string>
     <string name="g13a_http_ok_many_text">تُرسَل هذه المكالمات إلى خادمك فقط بموافقتك، لأن عنوانه يستخدم http غير المشفّر. انقر لتمنحها في %1$s.</string>
     <string name="g13a_http_ok_row">بانتظار موافقتك على الإرسال دون تشفير: %1$s</string>
+    <!-- 🧪 machine translation 2026-12-27 (PRIV-269), needs a native-speaker check -->
+    <string name="g13a_http_ignore_warning">تجاهل تحذير الاتصال غير المشفّر</string>
+    <string name="g13a_http_ignore_warning_desc">أرسل إلى خادم http الخاص بك دون سؤالك أولاً. سيعود السؤال عند إيقاف هذا الخيار.</string>
 </resources>
