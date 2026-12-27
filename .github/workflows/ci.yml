@@ -1,3 +1,4 @@
+# Baseline PRIV-268: fork main verified in sync with upstream (0/0 divergence).
 # CI (F1): unit tests and a debug build on every push to main, every pull request, and on demand.
 #
 # This workflow never signs anything. Release signing stays on the maintainer's machine
