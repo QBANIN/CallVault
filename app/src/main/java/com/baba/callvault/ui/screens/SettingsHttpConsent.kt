@@ -160,7 +160,7 @@ internal fun HttpConsentDialog(ask: HttpConsentAsk, onSend: (remember: Boolean) 
                     }
                 }
                 // A network that cannot be told apart cannot keep the OK: say so, so "Send anyway" is never a silent one-off.
-                if (!canRemember) Text(stringResource(R.string.g13a_http_consent_once), fontWeight = FontWeight.Bold)
+                if (ask.networkKey == null) Text(stringResource(R.string.g13a_http_consent_once), fontWeight = FontWeight.Bold)
             }
         },
         confirmButton = {

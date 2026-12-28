@@ -134,8 +134,9 @@ class ScopedSettingsScreenTest {
             "SettingsToggleRow", "NavigationRow", "DropdownRow", "SettingsSection",
             // The wizard's bundle of VoIP rows, which the screen places one by one.
             "VoipRecordingToggle",
-            // Parts of a listed row: drawn inside BugReportSection, SummarySettingsRows, the download rows.
-            "SummaryRows", "TranscriptionModelRows",
+            // Parts of a listed row: drawn inside BugReportSection, SummarySettingsRows, the download rows,
+            // and CloudServiceDetails (TranscriptionServiceRows).
+            "SummaryRows", "TranscriptionModelRows", "HttpIgnoreRow",
             // A dialog over either screen, not a row.
             "SettingsContactPicker",
             // Setup (onboarding) only since Settings shows WirelessDebuggingModeRow instead (2026-11-03).

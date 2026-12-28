@@ -1308,9 +1308,7 @@ class AppPreferences(context: Context) {
     fun setTranscriptionCustomBaseUrl(url: String) {
         setString(Key.TRANSCRIPTION_CUSTOM_BASE_URL, url.trim())
         val consented = getCustomHttpConsentOrigin() ?: return
-        if (com.baba.callvault.system.net.CleartextConsent.originOf(url) != consented) {
-            prefs.edit { remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_HOST.id).remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_NETWORKS.id) }
-        }
+        if (com.baba.callvault.system.net.CleartextConsent.originOf(url) != consented) clearCustomHttpConsent()
     }
 
     /** The origin (`host:port`) the stored http OKs are for, or null when there are none. An OK stored by host alone never matches. */
@@ -1348,9 +1346,7 @@ class AppPreferences(context: Context) {
     }
 
     /** Forgets every http OK for the current origin, on every network: the prompt comes back at once. */
-    fun clearCustomHttpConsent() =
-        prefs.edit { remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_HOST.id).remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_NETWORKS.id) }
-
+    fun clearCustomHttpConsent() = prefs.edit { remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_HOST.id).remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_NETWORKS.id) }
     fun getTranscriptionCustomModel(): String = getString(Key.TRANSCRIPTION_CUSTOM_MODEL).orEmpty()
 
     fun setTranscriptionCustomModel(model: String) = setString(Key.TRANSCRIPTION_CUSTOM_MODEL, model.trim())
