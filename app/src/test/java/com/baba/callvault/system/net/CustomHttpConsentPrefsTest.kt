@@ -64,6 +64,27 @@ class CustomHttpConsentPrefsTest {
     }
 
     @Test
+    fun `clearing forgets the OK on every network, and the status asks again`() {
+        prefs.grantCustomHttpConsent("192.168.1.5:8000", "wifi:home", wasPrivate = true)
+        prefs.grantCustomHttpConsent("192.168.1.5:8000", "cell", wasPrivate = false)
+        val store = CustomServerNet.PrefsStore(prefs)
+        val noLookup = CleartextHost.Resolver { null }
+        assertEquals(
+            CleartextConsent.Status.Allowed,
+            CleartextConsent.status("http://192.168.1.5:8000/v1", store, noLookup) { "wifi:home" },
+        )
+
+        prefs.clearCustomHttpConsent()
+
+        assertNull(prefs.getCustomHttpConsentOrigin())
+        assertEquals(emptyMap<String, Boolean>(), prefs.getCustomHttpConsentNetworks())
+        assertEquals(
+            CleartextConsent.Status.Ask("192.168.1.5", true, "wifi:home", "192.168.1.5:8000"),
+            CleartextConsent.status("http://192.168.1.5:8000/v1", store, noLookup) { "wifi:home" },
+        )
+    }
+
+    @Test
     fun `the OK is never exported`() {
         prefs.grantCustomHttpConsent("192.168.1.5", "wifi:home", wasPrivate = true)
 

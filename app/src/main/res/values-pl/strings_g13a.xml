@@ -9,6 +9,11 @@
     <string name="g13a_http_consent_body_private">Rozmowy i Twój klucz trafiają do %1$s w tej sieci przez nieszyfrowane http. Każdy w tej sieci może odczytać to, co jest wysyłane. W innej sieci ten sam adres może być innym urządzeniem, więc CallVault zapyta tam ponownie.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_once">CallVault nie potrafi odróżnić tej sieci od innych, więc nie może zapamiętać Twojej zgody. Obowiązuje tylko to jedno wysłanie, a CallVault zapyta ponownie następnym razem.</string>
+    <string name="g13a_http_remember_label">Zapamiętaj tę decyzję</string>
+    <string name="g13a_http_remember_desc">CallVault nie zapyta ponownie w tej sieci o %1$s. Nadal zapyta w innych sieciach.</string>
+    <string name="g13a_http_ignore_label">Ignoruj nieszyfrowane połączenie</string>
+    <string name="g13a_http_ignore_ask_desc">CallVault pyta przed każdym wysłaniem do %1$s przez http.</string>
+    <string name="g13a_http_ignore_remembered_desc">Zapamiętane dla tej sieci: %1$s. CallVault nie zapyta ponownie tutaj, ale zapyta w innych sieciach.</string>
     <string name="g13a_http_notice_refused">Nie można wysłać pod ten adres przez http. Użyj adresu https albo adresu w Twojej własnej sieci.</string>
     <string name="g13a_http_notice_unresolved">Nazwa serwera nie została rozpoznana, więc nic nie wysłano. Sprawdź adres i sieć.</string>
     <string name="g13a_http_consent_send_anyway">Wyślij mimo to</string>

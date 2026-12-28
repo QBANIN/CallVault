@@ -1347,6 +1347,10 @@ class AppPreferences(context: Context) {
         }
     }
 
+    /** Forgets every http OK for the current origin, on every network: the prompt comes back at once. */
+    fun clearCustomHttpConsent() =
+        prefs.edit { remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_HOST.id).remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_NETWORKS.id) }
+
     fun getTranscriptionCustomModel(): String = getString(Key.TRANSCRIPTION_CUSTOM_MODEL).orEmpty()
 
     fun setTranscriptionCustomModel(model: String) = setString(Key.TRANSCRIPTION_CUSTOM_MODEL, model.trim())

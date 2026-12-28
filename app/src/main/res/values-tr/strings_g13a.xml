@@ -9,6 +9,11 @@
     <string name="g13a_http_consent_body_private">Aramalar ve anahtarınız bu ağda şifresiz http ile %1$s adresine gider. Bu ağdaki herkes gönderileni okuyabilir. Başka bir ağda aynı adres başka bir cihaz olabilir, bu yüzden CallVault orada yeniden sorar.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_once">CallVault bu ağı diğerlerinden ayırt edemiyor, bu yüzden onayını hatırlayamaz. Yalnızca bu tek gönderim için geçerlidir ve CallVault bir sonraki sefer yeniden sorar.</string>
+    <string name="g13a_http_remember_label">Bu kararı hatırla</string>
+    <string name="g13a_http_remember_desc">CallVault bu ağda %1$s için tekrar sormayacak. Diğer ağlarda yine soracak.</string>
+    <string name="g13a_http_ignore_label">Şifrelenmemiş bağlantıyı yoksay</string>
+    <string name="g13a_http_ignore_ask_desc">CallVault, %1$s adresine http ile her göndermeden önce sorar.</string>
+    <string name="g13a_http_ignore_remembered_desc">Bu ağ için hatırlanan: %1$s. CallVault burada tekrar sormayacak, ancak diğer ağlarda soracak.</string>
     <string name="g13a_http_notice_refused">Bu adrese http ile gönderilemez. Bir https adresi ya da kendi ağındaki bir adres kullan.</string>
     <string name="g13a_http_notice_unresolved">Sunucu adı çözümlenemedi, bu yüzden hiçbir şey gönderilmedi. Adresi ve ağı kontrol et.</string>
     <string name="g13a_http_consent_send_anyway">Yine de gönder</string>

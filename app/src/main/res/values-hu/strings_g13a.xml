@@ -9,6 +9,11 @@
     <string name="g13a_http_consent_body_private">A hívások és a kulcsa titkosítatlan http-n mennek a(z) %1$s címre ezen a hálózaton. Ezen a hálózaton bárki elolvashatja, amit küld. Másik hálózaton ugyanez a cím másik eszköz lehet, ezért a CallVault ott újra rákérdez.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_once">A CallVault nem tudja megkülönböztetni ezt a hálózatot a többitől, ezért nem tudja megjegyezni a jóváhagyásodat. Csak erre az egy küldésre vonatkozik, és a CallVault legközelebb újra rákérdez.</string>
+    <string name="g13a_http_remember_label">E döntés megjegyzése</string>
+    <string name="g13a_http_remember_desc">A CallVault ezen a hálózaton nem kérdez rá újra a(z) %1$s miatt. Más hálózatokon továbbra is kérdezni fog.</string>
+    <string name="g13a_http_ignore_label">Titkosítatlan kapcsolat figyelmen kívül hagyása</string>
+    <string name="g13a_http_ignore_ask_desc">A CallVault minden http-n keresztüli küldés előtt megkérdezi a(z) %1$s esetében.</string>
+    <string name="g13a_http_ignore_remembered_desc">Megjegyezve ehhez a hálózathoz: %1$s. Itt a CallVault nem kérdez újra, más hálózatokon viszont igen.</string>
     <string name="g13a_http_notice_refused">Erre a címre nem lehet http-n keresztül küldeni. Használj https-címet vagy a saját hálózatodon lévő címet.</string>
     <string name="g13a_http_notice_unresolved">A szerver neve nem oldódott fel, ezért semmi sem lett elküldve. Ellenőrizd a címet és a hálózatot.</string>
     <string name="g13a_http_consent_send_anyway">Küldés mégis</string>

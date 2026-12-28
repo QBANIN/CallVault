@@ -11,17 +11,30 @@ package com.baba.callvault.ui.screens
 import android.os.Parcelable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.baba.callvault.R
@@ -38,6 +51,9 @@ data class HttpConsentAsk(val host: String, val isPrivate: Boolean, val networkK
     companion object {
         fun of(ask: CleartextConsent.Status.Ask, forTest: Boolean) = HttpConsentAsk(ask.host, ask.isPrivate, ask.networkKey, forTest, ask.origin)
     }
+
+    /** Whether "Send anyway" keeps the OK: only a checked Remember on a network that can be told apart. */
+    fun kept(remembered: Boolean): Boolean = remembered && networkKey != null
 }
 
 /**
@@ -89,9 +105,16 @@ object HttpOkQuestion {
     }
 }
 
-/** "Send calls without encryption?" Cancel sends nothing; "Send anyway" is the user's OK for this host on this network. */
+/**
+ * "Send calls without encryption?" Cancel sends nothing; "Send anyway" sends, and keeps the OK for this host on this
+ * network only when [onSend] is given a checked "Remember this decision". Unchecked, it saves nothing: the question
+ * comes back for the next send.
+ */
 @Composable
-internal fun HttpConsentDialog(ask: HttpConsentAsk, onSend: () -> Unit, onCancel: () -> Unit) {
+internal fun HttpConsentDialog(ask: HttpConsentAsk, onSend: (remember: Boolean) -> Unit, onCancel: () -> Unit) {
+    // Defaulted on: the old always-keep behaviour, now explicit and one tap away from a one-off send.
+    var remember by rememberSaveable(ask.origin, ask.networkKey) { mutableStateOf(ask.networkKey != null) }
+    val canRemember = ask.networkKey != null
     AlertDialog(
         onDismissRequest = onCancel,
         icon = { Icon(Icons.Filled.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
@@ -104,13 +127,45 @@ internal fun HttpConsentDialog(ask: HttpConsentAsk, onSend: () -> Unit, onCancel
                         ask.host,
                     ),
                 )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .minimumInteractiveComponentSize()
+                        .toggleable(value = remember && canRemember, enabled = canRemember, role = Role.Checkbox) {
+                            remember = it
+                        },
+                ) {
+                    // Display only; the row owns the tap and the semantics (as in WaitlistRow).
+                    Checkbox(
+                        checked = remember && canRemember,
+                        onCheckedChange = null,
+                        enabled = canRemember,
+                        colors = CheckboxDefaults.colors(checkedColor = MaterialTheme.colorScheme.primary),
+                    )
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.g13a_http_remember_label),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                        if (canRemember) {
+                            Text(
+                                stringResource(R.string.g13a_http_remember_desc, ask.host),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
                 // A network that cannot be told apart cannot keep the OK: say so, so "Send anyway" is never a silent one-off.
-                if (ask.networkKey == null) Text(stringResource(R.string.g13a_http_consent_once), fontWeight = FontWeight.Bold)
+                if (!canRemember) Text(stringResource(R.string.g13a_http_consent_once), fontWeight = FontWeight.Bold)
             }
         },
         confirmButton = {
             TextButton(
-                onClick = onSend,
+                onClick = { onSend(ask.kept(remember)) },
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
             ) { Text(stringResource(R.string.g13a_http_consent_send_anyway)) }
         },
