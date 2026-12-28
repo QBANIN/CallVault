@@ -304,6 +304,8 @@ private fun CloudServiceDetails(service: TranscriptionService, preferences: AppP
                         withContext(Dispatchers.IO) { HttpOkRequeue.oneNow(context, ask.origin, ask.isPrivate) }
                     }
                     httpWaiting = null
+                    // The toggle row below reads httpStatus too: re-read it, or it keeps the pre-grant "asks" state.
+                    httpConsentBump++
                     val endpoint = CloudEndpoint.resolve(service, baseUrl, model)
                     if (ask.forTest && endpoint != null && CloudConsent.originIs(endpoint, ask.origin)) {
                         // Unkept: the Test runs on a pinned origin (as for a null key); remembered, the grant covers it.
