@@ -56,7 +56,8 @@ object HttpOkFirstStart {
         val app = context.applicationContext
         val origin = app.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY_ORIGIN, null) ?: return@runCatching false
         val prefs = AppPreferences(app)
-        CleartextConsent.originOf(prefs.getTranscriptionCustomBaseUrl()) == origin && prefs.getCustomHttpConsentOrigin() != origin
+        CleartextConsent.originOf(prefs.getTranscriptionCustomBaseUrl()) == origin && prefs.getCustomHttpConsentOrigin() != origin &&
+            prefs.getCustomHttpRememberedConsent()?.first != origin && !prefs.getTranscriptionIgnoreHttpWarning()
     }.getOrNull()
 
     internal fun forgetForTest(context: Context) {

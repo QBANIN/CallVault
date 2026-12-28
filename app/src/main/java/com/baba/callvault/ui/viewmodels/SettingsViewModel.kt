@@ -139,6 +139,9 @@ interface SettingsActions {
 
     /** Whether cloud transcription may upload over mobile data. */
     fun setTranscriptionCloudMobileData(allowed: Boolean)
+
+    /** PRIV-269: whether the http unencrypted-connection question is dropped altogether. */
+    fun setTranscriptionIgnoreHttpWarning(ignore: Boolean)
     fun downloadTranscriptionModel(model: TranscriptionModel, network: DownloadNetwork)
 
     /** Stops a download in progress. The partial file is kept, so resuming does not re-fetch it. */
@@ -633,6 +636,12 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         TranscriptionScheduler.apply(appContext)
         // Cloud runs held back for want of mobile data start now instead of on a back-off up to 5 h long (audit #16).
         viewModelScope.launch { TranscriptionScheduler.releaseParked(appContext) }
+        refresh()
+    }
+
+    /** Saves the http-warning switch; the custom server's rows re-read it via [updateTrigger]. */
+    override fun setTranscriptionIgnoreHttpWarning(ignore: Boolean) {
+        preferences.setTranscriptionIgnoreHttpWarning(ignore)
         refresh()
     }
 

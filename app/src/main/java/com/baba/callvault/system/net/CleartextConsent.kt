@@ -32,6 +32,21 @@ object CleartextConsent {
 
         /** The user's OK for [origin] on [networkKey], given while its host was [wasPrivate] (what the dialog told them). */
         fun grant(origin: String, networkKey: String, wasPrivate: Boolean)
+
+        /**
+         * The settings switch that drops the question altogether (PRIV-269): when on, any http host the URL points at is
+         * [Status.Allowed] without asking, on any network. Default off: stores that do not know the switch ask as before.
+         */
+        fun ignoreWarning(): Boolean = false
+
+        /**
+         * The remembered OK for one [origin] (`host:port`), given while its host was [wasPrivate] — unlike [grant], it holds
+         * on every network, including one whose key cannot be read. Null when the user has not answered the question yet.
+         */
+        fun rememberedConsent(): Pair<String, Boolean>? = null
+
+        /** Remembers the user's OK for [origin] on every network, given while its host was [wasPrivate]. */
+        fun remember(origin: String, wasPrivate: Boolean) {}
     }
 
     /** What the custom URL needs before anything is sent over it, for the settings field and the send. */
@@ -97,6 +112,12 @@ object CleartextConsent {
      * private one too.
      */
     private fun askOrAllowed(host: String, origin: String, isPrivate: Boolean, store: Store, key: String?): Status {
+        if (store.ignoreWarning()) return Status.Allowed
+        // The remembered OK (PRIV-269) holds on every network, so a call on another Wi-Fi, a VPN, or a network whose key
+        // cannot be read no longer asks again. It keeps the private/public rule: an OK given while the name resolved
+        // PRIVATE does not cover a name that now resolves public.
+        val remembered = store.rememberedConsent()
+        if (remembered?.first == origin && (isPrivate || !remembered.second)) return Status.Allowed
         if (key != null && store.consentOrigin() == origin) {
             val grantedWhilePrivate = store.consentNetworks()[key]
             if (grantedWhilePrivate != null && (isPrivate || !grantedWhilePrivate)) return Status.Allowed

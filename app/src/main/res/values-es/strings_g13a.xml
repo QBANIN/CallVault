@@ -8,7 +8,7 @@
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_body_private">Las llamadas y tu clave van a %1$s en esta red por http sin cifrar. Cualquiera en esta red puede leer lo que se envía. En otra red, la misma dirección puede ser otro dispositivo, así que CallVault vuelve a preguntar allí.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
-    <string name="g13a_http_consent_once">CallVault no puede distinguir esta red de otras, así que no puede recordar tu confirmación. Vale solo para este envío, y CallVault volverá a preguntar la próxima vez.</string>
+    <string name="g13a_http_consent_once">CallVault no puede distinguir esta red de otras, así que recuerda tu OK solo para esta dirección. Aplica en todas las redes y CallVault vuelve a preguntar solo si cambia la dirección.</string>
     <string name="g13a_http_notice_refused">No se puede enviar a esta dirección por http. Usa una dirección https o una dirección de tu propia red.</string>
     <string name="g13a_http_notice_unresolved">El nombre del servidor no se resolvió, así que no se envió nada. Revisa la dirección y la red.</string>
     <string name="g13a_http_consent_send_anyway">Enviar de todos modos</string>
@@ -26,4 +26,7 @@
     <string name="g13a_http_ok_text">%1$s: solo se envía a tu servidor con tu permiso, porque su dirección usa http sin cifrar. Toca para darlo en %2$s.</string>
     <string name="g13a_http_ok_many_text">Estas llamadas solo se envían a tu servidor con tu permiso, porque su dirección usa http sin cifrar. Toca para darlo en %1$s.</string>
     <string name="g13a_http_ok_row">Esperando tu permiso para enviarla sin cifrado: %1$s</string>
+    <!-- 🧪 machine translation 2026-12-27 (PRIV-269), needs a native-speaker check -->
+    <string name="g13a_http_ignore_warning">Ignorar la advertencia de conexión sin cifrar</string>
+    <string name="g13a_http_ignore_warning_desc">Envía a tu servidor http sin preguntar primero. Al desactivarlo, vuelve la pregunta.</string>
 </resources>

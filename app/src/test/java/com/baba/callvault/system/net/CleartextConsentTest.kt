@@ -26,6 +26,8 @@ class CleartextConsentTest {
     private class MemoryStore : CleartextConsent.Store {
         var host: String? = null
         val networks = mutableMapOf<String, Boolean>()
+        var ignore = false
+        var remembered: Pair<String, Boolean>? = null
         override fun consentOrigin() = host
         override fun consentNetworks(): Map<String, Boolean> = networks
         override fun grant(origin: String, networkKey: String, wasPrivate: Boolean) {
@@ -33,12 +35,74 @@ class CleartextConsentTest {
             this.host = origin
             networks[networkKey] = wasPrivate
         }
+        override fun ignoreWarning(): Boolean = ignore
+        override fun rememberedConsent(): Pair<String, Boolean>? = remembered
+        override fun remember(origin: String, wasPrivate: Boolean) { remembered = origin to wasPrivate }
     }
 
     private val noDns = CleartextHost.Resolver { null }
     private val store = MemoryStore()
 
     private fun status(url: String, key: String? = "wifi:home") = CleartextConsent.status(url, store, noDns) { key }
+
+    @Test
+    fun `the ignore switch drops the question on every network, and off brings it back`() {
+        assertTrue(status("http://192.168.1.5:8000/v1") is Status.Ask)
+        store.ignore = true
+
+        assertEquals(Status.Allowed, status("http://192.168.1.5:8000/v1"))
+        assertEquals(Status.Allowed, status("http://192.168.1.5:8000/v1", key = "wifi:cafe"))
+        assertEquals(Status.Allowed, status("http://192.168.1.5:8000/v1", key = null))
+        assertEquals(Status.Allowed, status("http://8.8.8.8/v1"))
+        // The switch drops only the question: https, loopback, refused and unresolved are unchanged.
+        assertEquals(Status.NoQuestion, status("https://anything.example/v1"))
+        assertEquals(Status.Refused, status("http://167772161/v1"))
+        assertEquals(Status.Unresolved, status("http://nas.local/v1"))
+
+        store.ignore = false
+        assertTrue(status("http://192.168.1.5:8000/v1") is Status.Ask)
+    }
+
+    @Test
+    fun `the ignore switch lets the send policy through without any OK`() {
+        store.ignore = true
+        val policy = CleartextConsent.CustomServerPolicy("http://192.168.1.5:8000/v1", store, noDns, { null })
+
+        assertEquals(HttpsOnly.Check.Allowed, policy.check(URL("http://192.168.1.5:8000/v1/audio/transcriptions")))
+    }
+
+    @Test
+    fun `a remembered OK holds on every network, including one whose key cannot be read`() {
+        store.remember("192.168.1.5:8000", wasPrivate = true)
+
+        assertEquals(Status.Allowed, status("http://192.168.1.5:8000/v1"))
+        assertEquals(Status.Allowed, status("http://192.168.1.5:8000/v1", key = "wifi:cafe"))
+        assertEquals(Status.Allowed, status("http://192.168.1.5:8000/v1", key = null))
+        // For this origin only: another host or port still asks.
+        assertTrue(status("http://192.168.1.6:8000/v1") is Status.Ask)
+        assertTrue(status("http://192.168.1.5:9000/v1") is Status.Ask)
+    }
+
+    @Test
+    fun `a remembered OK given while private does not hold once the name resolves public`() {
+        var answer: List<ByteArray>? = listOf(byteArrayOf(192.toByte(), 168.toByte(), 1, 5))
+        val dns = CleartextHost.Resolver { answer }
+        fun now() = CleartextConsent.status("http://nas.example.org/v1", store, dns) { null }
+
+        store.remember("nas.example.org:80", wasPrivate = true)
+        assertEquals(Status.Allowed, now())
+
+        answer = listOf(byteArrayOf(8, 8, 8, 8))
+        assertTrue(now() is Status.Ask)
+    }
+
+    @Test
+    fun `a remembered OK given for a public address holds when the name resolves private`() {
+        val dns = CleartextHost.Resolver { listOf(byteArrayOf(10, 0, 0, 7)) }
+        store.remember("nas.example.org:80", wasPrivate = false)
+
+        assertEquals(Status.Allowed, CleartextConsent.status("http://nas.example.org/v1", store, dns) { null })
+    }
 
     @Test
     fun `https and loopback never ask`() {

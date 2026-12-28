@@ -57,6 +57,9 @@ object CustomServerNet {
         override fun consentOrigin(): String? = prefs.getCustomHttpConsentOrigin()
         override fun consentNetworks(): Map<String, Boolean> = prefs.getCustomHttpConsentNetworks()
         override fun grant(origin: String, networkKey: String, wasPrivate: Boolean) = prefs.grantCustomHttpConsent(origin, networkKey, wasPrivate)
+        override fun ignoreWarning(): Boolean = prefs.getTranscriptionIgnoreHttpWarning()
+        override fun rememberedConsent(): Pair<String, Boolean>? = prefs.getCustomHttpRememberedConsent()
+        override fun remember(origin: String, wasPrivate: Boolean) = prefs.rememberCustomHttpConsent(origin, wasPrivate)
     }
 
     /** The send policy for the custom server at [url], as set on this phone now. */

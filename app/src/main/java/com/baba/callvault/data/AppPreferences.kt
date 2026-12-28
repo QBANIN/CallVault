@@ -425,6 +425,10 @@ class AppPreferences(context: Context) {
         // BSSID). Device-only, deliberately NOT in EXPORTABLE_KEYS: an OK is about this phone's networks. Void when the host changes.
         TRANSCRIPTION_CUSTOM_HTTP_CONSENT_HOST("transcription_custom_http_consent_host"),
         TRANSCRIPTION_CUSTOM_HTTP_CONSENT_NETWORKS("transcription_custom_http_consent_networks"),
+        // PRIV-269: the remembered OK for one origin (any network) and the switch that drops the question altogether.
+        // Device-only, deliberately NOT in EXPORTABLE_KEYS, like the OKs above.
+        TRANSCRIPTION_CUSTOM_HTTP_REMEMBERED("transcription_custom_http_remembered"),
+        TRANSCRIPTION_CUSTOM_HTTP_IGNORE_WARNING("transcription_custom_http_ignore_warning"),
         PRIVILEGED_MODE("privileged_mode"),
         /** W3-G05 §14.3: the versionCode of the last Shizuku host this app accepted a binder from. Device-only state, never exported. */
         SHIZUKU_HOST_VERSION("shizuku_host_version"),
@@ -1307,11 +1311,21 @@ class AppPreferences(context: Context) {
     /** Also voids the http OKs (W3-G13 §2.5) when the new URL's host or port is not the one they were given for (r1 LOW-3). */
     fun setTranscriptionCustomBaseUrl(url: String) {
         setString(Key.TRANSCRIPTION_CUSTOM_BASE_URL, url.trim())
-        val consented = getCustomHttpConsentOrigin() ?: return
-        if (com.baba.callvault.system.net.CleartextConsent.originOf(url) != consented) {
+        val consented = getCustomHttpConsentOrigin()
+        if (consented != null && com.baba.callvault.system.net.CleartextConsent.originOf(url) != consented) {
             prefs.edit { remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_HOST.id).remove(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_NETWORKS.id) }
         }
+        // The remembered OK (PRIV-269) is for the same origin: another host or port voids it too.
+        val remembered = getCustomHttpRememberedConsent()?.first
+        if (remembered != null && com.baba.callvault.system.net.CleartextConsent.originOf(url) != remembered) {
+            prefs.edit { remove(Key.TRANSCRIPTION_CUSTOM_HTTP_REMEMBERED.id) }
+        }
     }
+
+    /** PRIV-269: the switch that drops the http question altogether. Off by default. */
+    fun getTranscriptionIgnoreHttpWarning() = getBoolean(Key.TRANSCRIPTION_CUSTOM_HTTP_IGNORE_WARNING, false)
+
+    fun setTranscriptionIgnoreHttpWarning(ignore: Boolean) = setBoolean(Key.TRANSCRIPTION_CUSTOM_HTTP_IGNORE_WARNING, ignore)
 
     /** The origin (`host:port`) the stored http OKs are for, or null when there are none. An OK stored by host alone never matches. */
     fun getCustomHttpConsentOrigin(): String? = getString(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_HOST)?.takeIf { it.isNotBlank() }
@@ -1346,6 +1360,23 @@ class AppPreferences(context: Context) {
             putStringSet(Key.TRANSCRIPTION_CUSTOM_HTTP_CONSENT_NETWORKS.id, after)
         }
     }
+
+    /**
+     * PRIV-269: the remembered OK, as `origin to wasPrivate` (stored `P|origin` / `A|origin`, like the per-network OKs),
+     * or null when the user has not answered the question yet. One origin only: a new OK replaces the earlier one.
+     */
+    fun getCustomHttpRememberedConsent(): Pair<String, Boolean>? = getString(Key.TRANSCRIPTION_CUSTOM_HTTP_REMEMBERED)
+        ?.takeIf { it.isNotBlank() }?.let { stored ->
+            when {
+                stored.startsWith(HTTP_OK_PRIVATE) -> stored.removePrefix(HTTP_OK_PRIVATE) to true
+                stored.startsWith(HTTP_OK_ANY) -> stored.removePrefix(HTTP_OK_ANY) to false
+                else -> stored to true
+            }
+        }
+
+    /** Stores the remembered OK for [origin] on every network, given while the host was [wasPrivate]. */
+    fun rememberCustomHttpConsent(origin: String, wasPrivate: Boolean) =
+        setString(Key.TRANSCRIPTION_CUSTOM_HTTP_REMEMBERED, (if (wasPrivate) HTTP_OK_PRIVATE else HTTP_OK_ANY) + origin)
 
     fun getTranscriptionCustomModel(): String = getString(Key.TRANSCRIPTION_CUSTOM_MODEL).orEmpty()
 

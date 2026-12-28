@@ -8,7 +8,7 @@
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_body_private">As chamadas e sua chave vão para %1$s nesta rede por http sem criptografia. Qualquer pessoa nesta rede pode ler o que é enviado. Em outra rede, o mesmo endereço pode ser outro dispositivo, então o CallVault pergunta de novo lá.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
-    <string name="g13a_http_consent_once">O CallVault não consegue distinguir esta rede das outras, então não pode lembrar do seu OK. Ele vale só para este envio, e o CallVault pergunta de novo na próxima vez.</string>
+    <string name="g13a_http_consent_once">O CallVault não distingue esta rede das outras, então guarda seu OK só para este endereço. Vale em todas as redes e o CallVault pergunta de novo só se o endereço mudar.</string>
     <string name="g13a_http_notice_refused">Não é possível enviar para este endereço por http. Use um endereço https ou um endereço da sua própria rede.</string>
     <string name="g13a_http_notice_unresolved">O nome do servidor não foi resolvido, então nada foi enviado. Verifique o endereço e a rede.</string>
     <string name="g13a_http_consent_send_anyway">Enviar mesmo assim</string>
@@ -26,4 +26,7 @@
     <string name="g13a_http_ok_text">%1$s: só é enviada ao seu servidor com sua permissão, porque o endereço dele usa http sem criptografia. Toque para dá-la em %2$s.</string>
     <string name="g13a_http_ok_many_text">Estas chamadas só são enviadas ao seu servidor com sua permissão, porque o endereço dele usa http sem criptografia. Toque para dá-la em %1$s.</string>
     <string name="g13a_http_ok_row">Aguardando sua permissão para enviar sem criptografia: %1$s</string>
+    <!-- 🧪 machine translation 2026-12-27 (PRIV-269), needs a native-speaker check -->
+    <string name="g13a_http_ignore_warning">Ignorar o aviso de conexão sem criptografia</string>
+    <string name="g13a_http_ignore_warning_desc">Envie para seu servidor http sem perguntar antes. Ao desativar, a pergunta volta.</string>
 </resources>

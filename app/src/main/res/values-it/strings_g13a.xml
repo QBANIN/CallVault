@@ -8,7 +8,7 @@
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
     <string name="g13a_http_consent_body_private">Le chiamate e la tua chiave vanno a %1$s su questa rete tramite http non cifrato. Chiunque su questa rete può leggere ciò che viene inviato. Su un\'altra rete lo stesso indirizzo può essere un altro dispositivo, quindi CallVault lo chiede di nuovo lì.</string>
     <!-- 🧪 machine translation 2026-11-28 (rf/g13a), needs a native-speaker check -->
-    <string name="g13a_http_consent_once">CallVault non riesce a distinguere questa rete dalle altre, quindi non può ricordare il tuo consenso. Vale solo per questo invio, e CallVault chiederà di nuovo la prossima volta.</string>
+    <string name="g13a_http_consent_once">CallVault non distingue questa rete dalle altre, quindi ricorda il tuo OK solo per questo indirizzo. Vale su ogni rete e CallVault chiede di nuovo solo se l\'indirizzo cambia.</string>
     <string name="g13a_http_notice_refused">Non si può inviare a questo indirizzo via http. Usa un indirizzo https o un indirizzo della tua rete.</string>
     <string name="g13a_http_notice_unresolved">Il nome del server non è stato risolto, quindi non è stato inviato nulla. Controlla l\'indirizzo e la rete.</string>
     <string name="g13a_http_consent_send_anyway">Invia comunque</string>
@@ -26,4 +26,7 @@
     <string name="g13a_http_ok_text">%1$s: viene inviata al tuo server solo con il tuo consenso, perché il suo indirizzo usa http non cifrato. Tocca per darlo in %2$s.</string>
     <string name="g13a_http_ok_many_text">Queste chiamate vengono inviate al tuo server solo con il tuo consenso, perché il suo indirizzo usa http non cifrato. Tocca per darlo in %1$s.</string>
     <string name="g13a_http_ok_row">In attesa del tuo consenso per inviarla senza cifratura: %1$s</string>
+    <!-- 🧪 machine translation 2026-12-27 (PRIV-269), needs a native-speaker check -->
+    <string name="g13a_http_ignore_warning">Ignora l\'avviso di connessione non cifrata</string>
+    <string name="g13a_http_ignore_warning_desc">Invia al tuo server http senza chiedere prima. Disattivandolo, la domanda torna.</string>
 </resources>
